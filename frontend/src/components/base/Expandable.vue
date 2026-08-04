@@ -52,7 +52,7 @@ const wrapper = ref<HTMLElement | null>(null)
 
 const computedBackgroundColor = computed(() => {
 	if (wrapper.value === null) {
-		return props.backgroundColor || '#fff'
+		return props.backgroundColor || '#fcfcfd'
 	}
 	return props.backgroundColor || getInheritedBackgroundColor(wrapper.value)
 })

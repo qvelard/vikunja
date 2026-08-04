@@ -201,7 +201,8 @@ function showDeleteDialoge(label: ILabel) {
 <style lang="scss" scoped>
 .label-edit-button {
 	border-radius: 100%;
-	background-color: rgba(0,0,0,0.2);
+	// Literal: this scrim sits on user-chosen label colours, so it must not follow the theme
+	background-color: hsla(220, 13%, 9%, 0.2);
 	inline-size: 1rem;
 	block-size: 1rem;
 	display: flex;

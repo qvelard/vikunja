@@ -53,7 +53,7 @@
     }
 
     .menu-item-icon {
-      color: var(--grey-400);
+      color: var(--grey-500);
     }
 
     .menu-list-dropdown-trigger {
@@ -105,8 +105,11 @@
         overflow: hidden;
         width: 100%;
 
+        // inset box-shadow rather than border-inline-start: it does not take part in layout, so
+        // the rail cannot shift the label
         &.router-link-exact-active {
-          color: var(--primary);
+          color: var(--primary-accent);
+          box-shadow: inset $vikunja-nav-selected-width 0 0 var(--primary-accent);
         }
 
         .icon {
@@ -116,7 +119,7 @@
         }
 
         &.router-link-exact-active .icon:not(.handle) {
-          color: var(--primary);
+          color: var(--primary-accent);
         }
 
         .handle {

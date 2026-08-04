@@ -180,11 +180,6 @@ echo "\nOpen Sans Italic"
 
 instance_and_subset "${ORIGINAL_FONTS}/OpenSans-Italic[wdth,wght].ttf" "wdth=drop wght=400:700" "OpenSans-Italic[wght]"
 
-echo "\nQuicksand"
-# keep only variable weight range
-
-instance_and_subset "${ORIGINAL_FONTS}/Quicksand[wght].ttf" "wght=400:700"
-
 echo "\nSubsetting files complete"
 
 echo ""
@@ -236,9 +231,6 @@ for file in $FONT_FOLDER/*.woff2; do
                 ;;
             OpenSans-Italic\[wght\]_*.woff2)
                 update_font_reference "OpenSans-Italic\[wght\]" "$basename"
-                ;;
-            Quicksand\[wght\]_*.woff2)
-                update_font_reference "Quicksand\[wght\]" "$basename"
                 ;;
         esac
     fi

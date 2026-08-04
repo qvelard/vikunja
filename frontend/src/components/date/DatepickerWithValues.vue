@@ -248,7 +248,7 @@ const customRangeActive = computed<boolean>(() => {
 		cursor: pointer;
 
 		&.is-active {
-			color: var(--primary);
+			color: var(--primary-accent);
 		}
 
 		&:hover, &.is-active {

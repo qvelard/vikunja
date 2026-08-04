@@ -12,23 +12,30 @@
 
 $family-sans-serif: 'Open Sans', Helvetica, Arial, sans-serif;
 
+// Ahive draws every frame at 90 degrees. Bulma defaults to 2/4/6px; $radius alone has ~74 call
+// sites, so setting it here propagates the square-cornered look across the app.
+$radius-small: 0;
+$radius: 0;
+$radius-large: 0;
+
 // the default values get overwritten by the definitions above
 @import "bulma-css-variables/sass/utilities/_all";
 
 // mobile minimum width
 $mobile: 320px;
 
-$vikunja-font: 'Quicksand', sans-serif;
+$vikunja-font: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
 
 $pagination-current-border: var(--primary);
-$navbar-item-active-color: var(--primary);
+$navbar-item-active-color: var(--primary-accent);
 
 $site-background: var(--grey-100);
 
-$transition-duration: 150ms;
+$transition-duration: 120ms;
 $transition: $transition-duration ease;
 
-$button-height: 34px;
+// Matches the 2.5rem add-on height in theme/form.scss, which used to disagree with this
+$button-height: 38px;
 $switch-view-height: 2.69rem;
 
 $navbar-height: 4rem;
@@ -40,6 +47,10 @@ $vikunja-nav-selected-width: 0.4rem;
 
 $close-button-min-space: 84px;
 
+// A half-transparent ring composites to 2.4:1, below the 3:1 WCAG floor for focus indicators.
+// Two solid rings instead: the inner one is the surface colour, so the ring stays legible even
+// when the focused element sits on a filled background.
 @mixin focus-ring {
-  box-shadow: 0 0 0 2px hsla(var(--primary-hsl), 0.5);
+  box-shadow: 0 0 0 2px var(--scheme-main),
+              0 0 0 4px var(--primary-accent);
 }

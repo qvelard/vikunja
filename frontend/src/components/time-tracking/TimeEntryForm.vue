@@ -338,7 +338,7 @@ function cancelEdit() {
 	block-size: 2.5em;
 	inline-size: 2.5em;
 	border-radius: $radius;
-	color: var(--primary);
+	color: var(--primary-accent);
 	transition: background-color $transition;
 
 	&:hover {

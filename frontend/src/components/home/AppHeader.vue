@@ -200,7 +200,11 @@ $user-dropdown-width-mobile: 5rem;
 	gap: var(--navbar-gap-width);
 	min-block-size: $navbar-height;
 
-	background: var(--site-background);
+	// Translucent + blurred so content scrolling underneath stays readable, with a hairline to
+	// separate the header from the page it otherwise shares a colour with
+	background: var(--white-translucent);
+	backdrop-filter: blur(8px);
+	border-block-end: 1px solid var(--border);
 
 	@media screen and (min-width: $tablet) {
 		padding-inline-start: 2rem;
@@ -216,7 +220,7 @@ $user-dropdown-width-mobile: 5rem;
 	// FIXME: notifications should provide a slot for the icon instead, so that we can style it as we want
 	:deep() {
 		.trigger-button {
-			color: var(--grey-400);
+			color: var(--grey-500);
 			font-size: var(--navbar-icon-size);
 		}
 	}
@@ -284,7 +288,7 @@ $user-dropdown-width-mobile: 5rem;
 	place-items: center;
 	justify-content: center;
 	font-size: var(--navbar-icon-size);
-	color: var(--grey-400);
+	color: var(--grey-500);
 }
 
 .navbar-end {

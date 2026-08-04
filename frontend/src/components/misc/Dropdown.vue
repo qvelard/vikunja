@@ -172,6 +172,8 @@ onClickOutside(dropdown, (e) => {
 
 .dropdown-content {
 	background-color: var(--scheme-main);
+	// On Black Carbon the shadow alone does not define the panel edge
+	border: 1px solid var(--card-border-color);
 	border-radius: $radius;
 	padding-block-end: .5rem;
 	padding-block-start: .5rem;

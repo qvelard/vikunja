@@ -182,7 +182,7 @@ async function changeBucket(bucket: IBucket) {
 	color: var(--grey-800);
 
 	&:hover {
-		color: var(--primary);
+		color: var(--primary-accent);
 	}
 }
 

@@ -1,5 +1,5 @@
 .field.has-addons .button {
-  height: 2.5rem;
+  block-size: $button-height;
   margin-inline-start: 0 !important;
 }
 
@@ -86,9 +86,11 @@
   height: auto;
   padding: .3rem;
 
+  // Custom properties, not Bulma's SCSS variables: those are frozen at build time and would not
+  // follow the theme
   &:focus {
-    background: $input-background-color;
-    border-color: $input-focus-border-color;
+    background: var(--scheme-main);
+    border-color: var(--primary-accent);
   }
 
   &.disabled {
@@ -103,5 +105,23 @@
 h1, h2, h3 {
   .input.title {
     height: auto;
+  }
+}
+
+// Inputs otherwise inherit Bulma's defaults untouched, which leaves them undefined against the
+// card surface in dark mode
+.input,
+.textarea,
+.select select {
+  background-color: var(--scheme-main);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+
+  &:hover {
+    border-color: var(--grey-300);
+  }
+
+  &:focus {
+    border-color: var(--primary-accent);
   }
 }

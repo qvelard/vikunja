@@ -46,12 +46,12 @@ const tooltip = computed(() => t('task.attributes.comment', props.task.commentCo
 	}
 
 	&:hover {
-		color: var(--primary);
+		color: var(--primary-accent);
 	}
 
 	&.is-unread {
 		font-weight: 600;
-		color: var(--primary);
+		color: var(--primary-accent);
 
 		.unread-indicator {
 			display: inline-block;

@@ -237,7 +237,7 @@ function timeRange(entry: ITimeEntry): string {
 	}
 
 	&:hover {
-		color: var(--primary);
+		color: var(--primary-accent);
 	}
 }
 

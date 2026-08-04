@@ -14,7 +14,7 @@ the bottom.
 styles/
 ├── common-imports.scss     SCSS variables/mixins auto-injected into every .scss/.vue <style lang="scss">
 ├── global.scss             Entry point: pulls in Bulma partials + theme + components + tokens
-├── fonts.scss              @font-face declarations for Quicksand and Open Sans
+├── fonts.scss              @font-face declarations for Open Sans
 ├── transitions.scss        Vue <Transition> classes (fade, width)
 ├── tailwind.css            Tailwind v4 entry (utilities only, `tw` prefix)
 │
@@ -107,9 +107,9 @@ Most colors are declared as HSL *components* — separate `-h`, `-s`, `-l`, `-a`
 properties — plus a composed `hsla()` value:
 
 ```scss
---primary-h: 217deg;
---primary-s: 98%;
---primary-l: 53%;
+--primary-h: 231.4deg;
+--primary-s: 100%;
+--primary-l: 56.1%;
 --primary-a: 1;
 --primary-hsl: var(--primary-h), var(--primary-s), var(--primary-l);
 --primary: hsla(var(--primary-h), var(--primary-s), var(--primary-l), var(--primary-a));
@@ -119,11 +119,26 @@ This lets consumers change **one dimension** at a time. A hover state can soften
 same color without redefining it:
 
 ```scss
-box-shadow: 0 0 0 2px hsla(var(--primary-hsl), 0.5);
+background: hsla(var(--primary-accent-hsl), 0.08);
 ```
 
-Dark mode then tweaks only `--primary-l` (to `58%`) to keep sufficient contrast — the
-composed `--primary` re-derives automatically.
+### `--primary` vs `--primary-accent`
+
+Pick by **role**, not by theme:
+
+| use it for | token |
+| --- | --- |
+| filled surfaces, borders, icons — anything with white text on top | `--primary` |
+| text, links, focus rings — anything reading *against* a surface | `--primary-accent` |
+
+The brand blue is `#1F3FFF` in both themes, because it is mostly used as a fill under
+white text and lightening it would break that contrast. `--primary-accent` is the variant
+that *does* lighten in dark mode (`--primary-accent-l: 73%`), where `--primary` itself only
+reaches 2.7:1 against Black Carbon.
+
+Getting this backwards is the easiest mistake to make here: a link on `--primary-accent`
+looks fine in light mode, because the two tokens are identical there, and only fails once
+someone switches to dark.
 
 ### Grey scale
 
@@ -177,6 +192,17 @@ There is no SCSS-level light/dark split. Instead:
 
 The `@media screen` wrapper exists so the dark-mode overrides don't apply to
 `@media print`, where we always want a light background.
+
+### The elevation model
+
+In **both** themes, `--site-background` is the page and `--white` is the surface that sits
+one step above it (cards, inputs, modals, dropdowns). Dark mode keeps that direction:
+Black Carbon is the page, and `--white` becomes a slightly *lighter* grey rather than the
+darkest value on the ramp — which is why it is a literal there instead of a `--grey-*`
+reference.
+
+Card/page separation is deliberately subtle and reinforced by `--card-border-color`. Reach
+for a border before reaching for a bigger shadow.
 
 ## Where do I add …?
 

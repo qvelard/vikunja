@@ -73,9 +73,9 @@ const variantClass = computed<string>(() => VARIANT_CLASS_MAP[variant.value])
 
 <style lang="scss" scoped>
 .button {
-	// Button text must stay white regardless of theme, so we use a fixed value
+	// Button text must stay Optic White regardless of theme, so we use a fixed value
 	// instead of var(--white) which changes in dark mode.
-	--button-text-color: #ffffff;
+	--button-text-color: #fcfcfd;
 
 	// Base structure (replaces Bulma's .button)
 	display: inline-flex;
@@ -94,7 +94,7 @@ const variantClass = computed<string>(() => VARIANT_CLASS_MAP[variant.value])
 	font-weight: bold;
 	block-size: auto;
 	min-block-size: $button-height;
-	box-shadow: var(--shadow-sm);
+	box-shadow: var(--shadow-xs);
 	line-height: 1;
 	padding-inline: .5rem;
 	gap: .25rem;
@@ -109,13 +109,13 @@ const variantClass = computed<string>(() => VARIANT_CLASS_MAP[variant.value])
 	}
 
 	&:hover {
-		box-shadow: var(--shadow-md);
-		background-color: var(--primary-dark, color-mix(in srgb, var(--primary) 85%, black));
+		box-shadow: var(--shadow-sm);
+		background-color: var(--primary-dark);
 	}
 
 	&:focus,
 	&:focus-visible {
-		outline: 2px solid var(--primary);
+		outline: 2px solid var(--primary-accent);
 		outline-offset: 2px;
 	}
 
@@ -143,7 +143,7 @@ const variantClass = computed<string>(() => VARIANT_CLASS_MAP[variant.value])
 		color: var(--button-text-color);
 
 		&:hover {
-			background-color: var(--primary-dark, color-mix(in srgb, var(--primary) 85%, black));
+			background-color: var(--primary-dark);
 		}
 	}
 
@@ -151,9 +151,13 @@ const variantClass = computed<string>(() => VARIANT_CLASS_MAP[variant.value])
 	&.is-outlined {
 		background-color: var(--scheme-main);
 		color: var(--grey-900);
+		border: 1px solid var(--border);
 
+		// A translucent tint rather than --primary-light, which stays near-white in dark mode
 		&:hover {
-			color: var(--grey-600);
+			color: var(--primary-accent);
+			border-color: var(--primary-accent);
+			background-color: hsla(var(--primary-accent-hsl), .08);
 		}
 	}
 

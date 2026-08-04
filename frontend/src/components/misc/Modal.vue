@@ -228,8 +228,10 @@ $modal-width: 1024px;
 	// though getComputedStyle still reports the color. The dialog fills the
 	// viewport anyway, and its opacity transition fades the scrim with it —
 	// same as the old div-based .modal-mask.
-	background: rgba(0, 0, 0, .8);
-	color: #ffffff;
+	// Black Carbon, as a literal: the scrim overlays both themes, so it must not follow a token
+	background: hsla(220, 13%, 9%, .85);
+	backdrop-filter: blur(2px);
+	color: #fcfcfd;
 	// Fill viewport
 	position: fixed;
 	inset: 0;
@@ -260,6 +262,7 @@ $modal-width: 1024px;
 	// in quick-add mode the Electron window itself is the overlay — no scrim
 	&:has(.is-quick-add-mode) {
 		background: transparent;
+		backdrop-filter: none;
 	}
 }
 

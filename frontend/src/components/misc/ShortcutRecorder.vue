@@ -170,8 +170,8 @@ function clear() {
 	text-align: start;
 
 	&.is-recording {
-		border-color: var(--primary);
-		box-shadow: 0 0 0 0.125em rgba(var(--primary-rgb), 0.25);
+		border-color: var(--primary-accent);
+		box-shadow: 0 0 0 0.125em hsla(var(--primary-accent-hsl), 0.25);
 	}
 }
 
@@ -179,7 +179,7 @@ kbd {
 	padding: .1rem .4rem;
 	border: 1px solid var(--grey-300);
 	background: var(--grey-100);
-	border-radius: 3px;
+	border-radius: $radius-small;
 	font-size: .85rem;
 	font-family: inherit;
 	line-height: 1.5;
@@ -190,7 +190,7 @@ kbd {
 }
 
 .recording-hint {
-	color: var(--primary);
+	color: var(--primary-accent);
 	font-size: .85rem;
 }
 

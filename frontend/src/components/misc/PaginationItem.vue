@@ -88,8 +88,10 @@ const emit = defineEmits<{
 		border-color: var(--link-focus-border);
 	}
 
+	// Custom property, not Bulma's $scheme-invert: that SCSS variable is frozen at build time and
+	// stays light-mode black in dark mode
 	&:active {
-		box-shadow: inset 0 1px 2px rgba($scheme-invert, 0.2);
+		box-shadow: inset 0 1px 2px hsla(var(--grey-900-hsl), 0.2);
 	}
 
 	&[disabled] {
@@ -107,7 +109,7 @@ const emit = defineEmits<{
 	white-space: nowrap;
 
 	&:not(:disabled):hover {
-		background: $scheme-main;
+		background: var(--scheme-main);
 		cursor: pointer;
 	}
 }

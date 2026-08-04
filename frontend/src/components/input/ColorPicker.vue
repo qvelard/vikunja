@@ -74,12 +74,12 @@ import XButton from '@/components/input/Button.vue'
 const model = defineModel<string>({ required: true })
 
 const DEFAULT_COLORS = [
-	'#1973ff',
-	'#7F23FF',
+	'#1f3fff',
+	'#8e18dc',
 	'#ff4136',
 	'#ff851b',
 	'#ffeb10',
-	'#00db60',
+	'#20c578',
 ]
 
 const color = ref('')

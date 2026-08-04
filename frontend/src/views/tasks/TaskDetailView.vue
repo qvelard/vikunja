@@ -1482,7 +1482,7 @@ h2 .button {
 	background-color: var(--site-background);
 	border: 1px solid var(--grey-300);
 	color: var(--grey-500);
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	box-shadow: var(--shadow-sm);
 	transition: all $transition;
 
 	&:hover {

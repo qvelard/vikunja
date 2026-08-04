@@ -1,25 +1,31 @@
-// Box-shadow tokens (--shadow-xs/sm/md/lg) built from the grey color scale.
-// Dark mode overrides strengthen the shadows for contrast on dark backgrounds.
+// Box-shadow tokens (--shadow-xs/sm/md/lg), tinted with --shadow-color.
+// Each is a contact layer plus an ambient layer. Kept deliberately tight: with square corners and
+// hairline borders it is the border that defines a surface, not the blur.
 
 :root {
-  --shadow-xs: 0 1px 3px hsla(var(--grey-500-hsl), .12),
-               0 1px 2px hsla(var(--grey-500-hsl), .24);
-  --shadow-sm: 0 3px 6px hsla(var(--grey-500-hsl), .12),
-               0 2px 4px hsla(var(--grey-500-hsl), .10);
-  --shadow-md: 0 10px 20px hsla(var(--grey-500-hsl), .12),
-               0 3px 6px hsla(var(--grey-500-hsl), .08);
-  --shadow-lg: 0 15px 25px hsla(var(--grey-500-hsl), .12),
-               0 5px 10px hsla(var(--grey-500-hsl), .05);
+  --shadow-color: var(--grey-900-hsl);
+
+  --shadow-xs: 0 1px 2px hsla(var(--shadow-color), .06),
+               0 1px 3px hsla(var(--shadow-color), .10);
+  --shadow-sm: 0 1px 2px hsla(var(--shadow-color), .06),
+               0 2px 6px hsla(var(--shadow-color), .08);
+  --shadow-md: 0 2px 4px hsla(var(--shadow-color), .06),
+               0 8px 20px hsla(var(--shadow-color), .10);
+  --shadow-lg: 0 4px 8px hsla(var(--shadow-color), .06),
+               0 16px 32px hsla(var(--shadow-color), .12);
 
   &.dark {
-    // Even darker shadows for dark mode
-    --shadow-xs: 0 1px 3px hsla(var(--grey-50-hsl), 0.4),
-                 0 1px 2px hsla(var(--grey-50-hsl), 0.8);
-    --shadow-sm: 0 3px 6px hsla(var(--grey-50-hsl), 0.8),
-                 0 2px 4px hsla(var(--grey-50-hsl), 0.6);
-    --shadow-md: 0 10px 20px hsla(var(--grey-50-hsl), 0.8),
-                 0 3px 6px hsla(var(--grey-50-hsl), 0.6);
-    --shadow-lg: 0 15px 25px hsla(var(--grey-50-hsl), 0.8),
-                 0 5px 10px hsla(var(--grey-50-hsl), 0.4);
+    // On Black Carbon a shadow reads as a void rather than a blur, so it has to go darker than
+    // the page itself. --grey-900-hsl is Optic White here, hence the literal.
+    --shadow-color: 220, 13%, 3%;
+
+    --shadow-xs: 0 1px 2px hsla(var(--shadow-color), .40),
+                 0 1px 3px hsla(var(--shadow-color), .30);
+    --shadow-sm: 0 1px 2px hsla(var(--shadow-color), .50),
+                 0 2px 6px hsla(var(--shadow-color), .40);
+    --shadow-md: 0 2px 4px hsla(var(--shadow-color), .50),
+                 0 8px 20px hsla(var(--shadow-color), .55);
+    --shadow-lg: 0 4px 8px hsla(var(--shadow-color), .50),
+                 0 16px 32px hsla(var(--shadow-color), .60);
   }
 }

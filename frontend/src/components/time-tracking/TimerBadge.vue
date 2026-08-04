@@ -93,7 +93,7 @@ onUnmounted(() => {
 
 .timer-badge__elapsed {
 	padding-inline: .75rem .25rem;
-	color: var(--primary);
+	color: var(--primary-accent);
 	font-variant-numeric: tabular-nums;
 	font-weight: 600;
 }

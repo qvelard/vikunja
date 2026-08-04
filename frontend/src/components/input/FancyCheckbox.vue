@@ -61,7 +61,7 @@ const emit = defineEmits<{
 .fancy-checkbox__icon:deep() {
 	position: relative;
 	z-index: 1;
-	stroke: var(--stroke-color, #c8ccd4);
+	stroke: var(--stroke-color, var(--grey-300));
 	transform: translate3d(0, 0, 0);
 	transition: all 0.2s ease;
 
@@ -73,7 +73,7 @@ const emit = defineEmits<{
 
 .fancy-checkbox:hover input:not(:disabled) + .fancy-checkbox__icon,
 .fancy-checkbox input:checked + .fancy-checkbox__icon {
-	--stroke-color: var(--primary);
+	--stroke-color: var(--primary-accent);
 }
 
 .fancy-checkbox input:focus-visible + .fancy-checkbox__icon {

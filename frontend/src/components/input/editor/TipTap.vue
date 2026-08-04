@@ -1343,7 +1343,7 @@ ul.tiptap__editor-actions {
 		color: var(--grey-500);
 
 		&.done-edit {
-			color: var(--primary);
+			color: var(--primary-accent);
 		}
 	}
 

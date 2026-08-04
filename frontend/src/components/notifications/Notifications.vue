@@ -306,7 +306,7 @@ async function markAllRead() {
 
 				&:hover,
 				&:focus {
-					color: var(--primary);
+					color: var(--primary-accent);
 				}
 			}
 		}

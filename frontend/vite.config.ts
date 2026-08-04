@@ -170,9 +170,9 @@ function getBuildConfig(env: Record<string, string>) {
 				injectRegister: false,
 				useCredentials: true,
 				manifest: {
-					name: 'Vikunja',
-					short_name: 'Vikunja',
-					theme_color: '#1973ff',
+					name: 'Ahive',
+					short_name: 'Ahive',
+					theme_color: '#1f3fff',
 					icons: [
 						{
 							src: './images/icons/android-chrome-192x192.png',
@@ -193,7 +193,7 @@ function getBuildConfig(env: Record<string, string>) {
 					],
 					start_url: '.',
 					display: 'standalone',
-					background_color: '#000000',
+					background_color: '#14161a',
 					shortcuts: [
 						{
 							name: 'Overview',

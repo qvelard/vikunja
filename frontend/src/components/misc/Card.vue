@@ -72,7 +72,7 @@ defineEmits<{
 	border-radius: $radius;
 	margin-block-end: 1rem;
 	border: 1px solid var(--card-border-color);
-	box-shadow: var(--shadow-sm);
+	box-shadow: var(--shadow-xs);
 	color: var(--text);
 	max-inline-size: 100%;
 	position: relative;
@@ -88,7 +88,7 @@ defineEmits<{
 	align-items: stretch;
 	display: flex;
 	box-shadow: none;
-	border-inline-end: 1px solid var(--card-border-color);
+	border-block-end: 1px solid var(--card-border-color);
 	border-radius: $radius $radius 0 0;
 }
 
@@ -115,7 +115,7 @@ defineEmits<{
 
 .card-content {
 	background-color: transparent;
-	padding: 1.5rem;
+	padding: 1.25rem;
 
 	&:first-child {
 		border-start-start-radius: $radius;
@@ -136,9 +136,10 @@ defineEmits<{
 
 .card-footer {
 	align-items: stretch;
-	background-color: var(--grey-50);
+	// Not --grey-50: that is now Optic White, identical to the card body, so the footer would vanish
+	background-color: var(--grey-100);
 	border-block-start: 0;
-	padding: 20px;
+	padding: 1rem 1.25rem;
 	display: flex;
 	justify-content: flex-end;
 }

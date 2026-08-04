@@ -45,9 +45,10 @@ const textAlignClass = computed(() => TEXT_ALIGN_MAP[props.textAlign])
 	border-radius: $radius;
 }
 
+// The accent, not --primary: a 5% tint of the brand blue is invisible on a dark surface
 .info {
-	border: 1px solid var(--primary);
-	background: hsla(var(--primary-hsl), .05);
+	border: 1px solid var(--primary-accent);
+	background: hsla(var(--primary-accent-hsl), .08);
 }
 
 .danger {

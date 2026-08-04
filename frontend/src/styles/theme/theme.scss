@@ -40,7 +40,7 @@ body {
   min-height: 100vh;
  
   @media print {
-    background: #fff;
+    background: #ffffff;
   }
 }
 
@@ -51,7 +51,9 @@ h4,
 h5,
 h6 {
   font-family: $vikunja-font;
-  font-weight: 400 !important;
+  // !important beats Bulma's own .title weights
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
 }
 
 // FIXME: these helpers should be mixins

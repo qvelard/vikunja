@@ -306,6 +306,6 @@ function translateUnit(amount: number, unit: PeriodUnit): string {
 }
 
 .currently-active {
-	color: var(--primary);
+	color: var(--primary-accent);
 }
 </style>
